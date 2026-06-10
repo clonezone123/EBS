@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0">
+<title>EBS Exam — Bamas Skada</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g50:#F5F5F0;--g100:#E8E7E0;--g200:#CCCAC0;--g400:#9A9890;--g600:#5E5D58;--g800:#2C2B28;--g900:#1A1918;
+  --a50:#FFF8E8;--a200:#FFD968;--a400:#F5B800;--a600:#C48C00;--a800:#7A5500;
+  --o50:#FFF2E8;--o400:#F57800;--o500:#E06500;--o600:#B85200;--o800:#7A3300;
+  --red:#dc3545;--dark:#111110;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;overflow-x:hidden;}
+body{font-family:'DM Sans',sans-serif;background:var(--dark);color:#fff;min-height:100vh;}
+
+/* PAGES */
+.page{display:none;min-height:100vh;animation:fadeIn .32s cubic-bezier(.4,0,.2,1);}
+.page.active{display:flex;flex-direction:column;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes tPulse{0%,100%{box-shadow:0 0 0 0 rgba(245,120,0,.5)}50%{box-shadow:0 0 0 8px rgba(245,120,0,0)}}
+
+/* HEADER */
+.hdr{background:#0d0d0c;border-bottom:1px solid rgba(255,255,255,.07);padding:.7rem 1.25rem;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;flex-shrink:0;}
+.logo{width:34px;height:34px;background:linear-gradient(135deg,var(--a400),var(--o500));border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:14px;color:#fff;flex-shrink:0;}
+.logo-t .tt{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:#fff;line-height:1.2;}
+.logo-t .ts{font-size:9px;color:var(--g400);letter-spacing:.05em;}
+.hdr-r{margin-left:auto;display:flex;gap:5px;flex-wrap:wrap;align-items:center;}
+
+/* HOME */
+#ph{background:var(--dark);align-items:center;justify-content:center;padding:2.5rem 1.25rem;text-align:center;position:relative;overflow:hidden;}
+#ph::before{content:'';position:absolute;top:-80px;right:-80px;width:320px;height:320px;background:radial-gradient(circle,rgba(245,184,0,.13) 0%,transparent 70%);pointer-events:none;}
+#ph::after{content:'';position:absolute;bottom:-60px;left:-60px;width:240px;height:240px;background:radial-gradient(circle,rgba(245,120,0,.10) 0%,transparent 70%);pointer-events:none;}
+.h-badge{display:inline-block;background:rgba(245,184,0,.14);color:var(--a200);padding:4px 13px;border-radius:100px;font-size:10px;letter-spacing:.08em;font-weight:500;margin-bottom:1.1rem;border:1px solid rgba(245,184,0,.22);}
+.h-title{font-family:'Syne',sans-serif;font-size:clamp(2.2rem,8vw,4.5rem);font-weight:800;color:#fff;line-height:1.05;margin-bottom:.35rem;}
+.h-title span{color:var(--a400);}
+.h-sub{font-size:.88rem;color:var(--g400);margin-bottom:2.2rem;max-width:340px;margin-left:auto;margin-right:auto;line-height:1.6;}
+.h-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:.9rem;max-width:540px;width:100%;position:relative;z-index:1;}
+.h-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:13px;padding:1.4rem 1.1rem;cursor:pointer;transition:all .2s;text-align:center;-webkit-tap-highlight-color:transparent;}
+.h-card:hover,.h-card:active{background:rgba(255,255,255,.09);border-color:var(--a400);transform:translateY(-3px);}
+.h-card-ic{font-size:1.9rem;margin-bottom:.65rem;}
+.h-card-tt{font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:#fff;margin-bottom:.25rem;}
+.h-card-ds{font-size:.78rem;color:var(--g400);line-height:1.4;}
+.h-credit{position:absolute;bottom:1.1rem;font-size:9px;color:var(--g600);letter-spacing:.05em;}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:5px;padding:10px 20px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;border:none;transition:all .17s;text-decoration:none;white-space:nowrap;}
+.bp{background:linear-gradient(135deg,var(--a400),var(--o500));color:#fff;box-shadow:0 3px 14px rgba(245,184,0,.25);}
+.bp:hover,.bp:active{transform:translateY(-1px);box-shadow:0 5px 18px rgba(245,184,0,.35);}
+.bs{background:transparent;color:var(--g400);border:1.5px solid rgba(255,255,255,.15);}
+.bs:hover{border-color:rgba(255,255,255,.35);color:#fff;}
+.bg{background:transparent;color:var(--g400);border:none;padding:8px 14px;}
+.bg:hover{color:#fff;}
+.bd{background:var(--red);color:#fff;}
+.bd:hover{background:#bb2d3b;}
+.breset{background:rgba(220,53,69,.15);color:#f87171;border:1.5px solid rgba(220,53,69,.3);font-family:'DM Sans',sans-serif;font-size:12px;padding:7px 12px;border-radius:7px;cursor:pointer;font-weight:500;white-space:nowrap;}
+.breset:hover{background:rgba(220,53,69,.25);}
+.bsm{padding:6px 12px;font-size:11px;}
+.bfull{width:100%;justify-content:center;}
+
+/* FORMS */
+.fc{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:clamp(1.4rem,4vw,2.2rem);max-width:500px;width:100%;margin:auto;backdrop-filter:blur(10px);}
+.ft{font-family:'Syne',sans-serif;font-size:clamp(1.2rem,4vw,1.5rem);font-weight:700;color:#fff;margin-bottom:.3rem;}
+.fs{font-size:.85rem;color:var(--g400);margin-bottom:1.5rem;line-height:1.5;}
+.fg{margin-bottom:1rem;}
+label{display:block;font-size:11px;font-weight:500;color:var(--g400);margin-bottom:5px;letter-spacing:.03em;}
+input[type="text"],input[type="number"],input[type="password"],textarea,select{width:100%;padding:9px 12px;border:1.5px solid rgba(255,255,255,.1);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;color:#fff;background:rgba(255,255,255,.06);transition:border-color .2s,box-shadow .2s;outline:none;-webkit-appearance:none;}
+input[type="text"]:focus,input[type="number"]:focus,input[type="password"]:focus,textarea:focus{border-color:var(--a400);box-shadow:0 0 0 3px rgba(245,184,0,.15);background:rgba(255,255,255,.09);}
+input::placeholder,textarea::placeholder{color:var(--g600);}
+input.err{border-color:var(--red)!important;animation:shake .32s;}
+textarea{resize:vertical;min-height:70px;}
+.pw-wr{position:relative;}
+.pw-wr input{padding-right:42px;}
+.pw-eye{position:absolute;right:11px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--g400);font-size:17px;padding:4px;line-height:1;}
+
+/* PILLS */
+.pg{display:flex;flex-wrap:wrap;gap:6px;}
+.pill{padding:5px 13px;border-radius:100px;font-size:12px;font-weight:500;cursor:pointer;border:1.5px solid rgba(255,255,255,.15);color:var(--g400);background:transparent;transition:all .15s;-webkit-tap-highlight-color:transparent;}
+.pill:hover{border-color:var(--a400);color:var(--a200);}
+.pill.on{background:var(--a400);border-color:var(--a400);color:#1A1918;}
+
+/* PAGE INNER */
+.pi{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.75rem 1.25rem;background:var(--dark);}
+
+/* CREATOR */
+#pcr{background:var(--dark);}
+.cl{max-width:780px;width:100%;margin:auto;padding:1.5rem 1.25rem 3rem;}
+.sh{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:1.1rem;}
+.qcard{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:13px;padding:clamp(.9rem,3vw,1.6rem);margin-bottom:.9rem;}
+.qhdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem;gap:.5rem;flex-wrap:wrap;}
+.qnum{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--o400);background:rgba(245,120,0,.15);padding:3px 10px;border-radius:100px;}
+.olist{list-style:none;margin-top:.7rem;}
+.orow{display:flex;align-items:center;gap:7px;margin-bottom:6px;}
+.orow input[type="text"]{flex:1;min-width:0;}
+.ochk{width:32px;height:32px;border-radius:7px;border:1.5px solid rgba(255,255,255,.18);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--g400);transition:all .17s;flex-shrink:0;}
+.ochk.on{background:var(--a400);border-color:var(--a400);color:#1A1918;}
+.odel{width:32px;height:32px;border-radius:7px;border:none;background:rgba(220,53,69,.12);color:#f87171;cursor:pointer;font-size:16px;flex-shrink:0;transition:background .17s;}
+.odel:hover{background:rgba(220,53,69,.25);}
+.oadd{display:flex;align-items:center;gap:5px;background:none;border:1.5px dashed rgba(255,255,255,.15);border-radius:7px;padding:6px 11px;color:var(--g400);cursor:pointer;font-size:12px;font-family:'DM Sans',sans-serif;transition:all .17s;margin-top:4px;}
+.oadd:hover{border-color:var(--a400);color:var(--a200);}
+.qadd{display:flex;align-items:center;gap:7px;width:100%;background:transparent;border:2px dashed rgba(245,184,0,.3);border-radius:13px;padding:1rem;color:var(--a600);cursor:pointer;font-size:13px;font-family:'DM Sans',sans-serif;font-weight:500;justify-content:center;transition:all .2s;margin-top:.5rem;}
+.qadd:hover{border-color:var(--a400);background:rgba(245,184,0,.07);color:var(--a200);}
+
+/* IMAGE UPLOAD */
+.img-upload-area{border:1.5px dashed rgba(255,255,255,.15);border-radius:8px;padding:.75rem 1rem;display:flex;align-items:center;gap:.75rem;cursor:pointer;transition:all .17s;margin-top:.5rem;background:rgba(255,255,255,.03);}
+.img-upload-area:hover{border-color:var(--a400);background:rgba(245,184,0,.06);}
+.img-upload-area input[type="file"]{display:none;}
+.img-preview{width:100%;max-height:180px;object-fit:contain;border-radius:7px;margin-top:.5rem;border:1px solid rgba(255,255,255,.1);}
+.img-del-btn{background:rgba(220,53,69,.15);color:#f87171;border:none;border-radius:6px;padding:4px 10px;font-size:11px;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:.35rem;}
+.img-del-btn:hover{background:rgba(220,53,69,.28);}
+
+/* COMPLEX MULTI SELECT */
+.multi-badge{display:inline-flex;align-items:center;gap:4px;background:rgba(245,120,0,.15);color:var(--o400);font-size:10px;font-weight:600;padding:2px 8px;border-radius:100px;letter-spacing:.04em;}
+.qtype-toggle{display:flex;background:rgba(255,255,255,.07);border-radius:8px;padding:3px;gap:3px;border:1px solid rgba(255,255,255,.1);}
+.qtype-btn{background:transparent;border:none;color:var(--g400);font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .17s;white-space:nowrap;}
+.qtype-btn:hover{color:#fff;}
+.qtype-on{background:rgba(255,255,255,.12);color:#fff;}
+.qtype-multi.qtype-on{background:rgba(245,120,0,.25);color:var(--o400);}
+
+/* TIMER */
+.twrap{position:fixed;top:0;left:0;right:0;z-index:200;}
+.tbar{height:4px;background:linear-gradient(90deg,var(--a400),var(--o500));transition:width 1s linear;}
+.tnum{position:absolute;top:7px;right:12px;background:rgba(0,0,0,.8);color:#fff;font-family:'Syne',sans-serif;font-size:12px;font-weight:700;padding:3px 10px;border-radius:100px;border:1px solid rgba(255,255,255,.1);}
+.tnum.urg{color:var(--o400);animation:tPulse 1s infinite;}
+
+/* QUESTION PAGE */
+#pq{background:var(--dark);padding-top:34px;}
+.qpi{max-width:660px;margin:auto;padding:1.6rem 1.25rem 4rem;width:100%;}
+.qprog{display:flex;align-items:center;gap:9px;margin-bottom:1.5rem;}
+.qptrack{flex:1;height:4px;background:rgba(255,255,255,.1);border-radius:100px;overflow:hidden;}
+.qpfill{height:100%;background:linear-gradient(90deg,var(--a400),var(--o500));border-radius:100px;transition:width .4s;}
+.qplbl{font-size:11px;color:var(--g400);font-weight:500;white-space:nowrap;}
+.qcrd{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:clamp(1.1rem,4vw,2rem);margin-bottom:1.1rem;}
+.qbadge{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:.07em;color:var(--o600);background:rgba(245,120,0,.15);padding:3px 11px;border-radius:100px;display:inline-block;margin-bottom:.75rem;}
+.qtxt{font-size:clamp(.95rem,2.5vw,1.1rem);font-weight:500;color:#fff;line-height:1.65;margin-bottom:1.5rem;}
+.qtxt-img{width:100%;max-height:220px;object-fit:contain;border-radius:8px;margin-bottom:1rem;border:1px solid rgba(255,255,255,.1);}
+.aopts{display:flex;flex-direction:column;gap:8px;}
+.aopt{display:flex;align-items:center;gap:11px;padding:11px 14px;border-radius:10px;border:2px solid rgba(255,255,255,.1);cursor:pointer;transition:all .17s;background:rgba(255,255,255,.03);-webkit-tap-highlight-color:transparent;}
+.aopt:hover,.aopt:active{border-color:var(--a400);background:rgba(245,184,0,.08);}
+.aopt.sel{border-color:var(--a400);background:rgba(245,184,0,.1);}
+.aopt.multi-sel{border-color:var(--o500);background:rgba(245,120,0,.1);}
+.altr{width:28px;height:28px;border-radius:6px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--g400);flex-shrink:0;transition:all .17s;}
+.aopt.sel .altr,.aopt.multi-sel .altr{background:var(--a400);color:#1A1918;}
+.atxt{font-size:13px;color:#ddd;line-height:1.4;}
+.aopt-img{width:100%;max-height:120px;object-fit:contain;border-radius:6px;margin-top:.5rem;border:1px solid rgba(255,255,255,.08);}
+.multi-hint{font-size:11px;color:var(--o400);margin-bottom:.75rem;display:flex;align-items:center;gap:5px;}
+
+/* IDENTITY / RESULT */
+.idcard{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:clamp(1.4rem,4vw,2.2rem);max-width:420px;width:100%;text-align:center;backdrop-filter:blur(8px);}
+.idav{width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,var(--a200),var(--o400));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:#1A1918;margin:0 auto 1.1rem;}
+.idname{font-family:'Syne',sans-serif;font-size:clamp(1.15rem,4vw,1.4rem);font-weight:700;color:#fff;margin-bottom:.2rem;}
+.idcls{font-size:.9rem;color:var(--g400);margin-bottom:1.5rem;}
+.sbig{font-family:'Syne',sans-serif;font-size:clamp(3.2rem,12vw,4.8rem);font-weight:800;background:linear-gradient(135deg,var(--a400),var(--o500));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:.35rem;}
+.slbl{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;letter-spacing:.07em;margin-bottom:.2rem;}
+.sdet{font-size:.82rem;color:var(--g400);margin-bottom:1.5rem;}
+.sbad{color:#f87171;}.sok{color:var(--a600);}.snice{color:var(--o400);}.sgood{color:#4ade80;}.sgreat{color:#22c55e;}
+
+/* SHARE */
+.smsg{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:1rem;font-size:12.5px;color:#ccc;line-height:1.7;white-space:pre-wrap;word-break:break-word;margin-bottom:.65rem;}
+
+/* RESULTS TABLE */
+.twrap2{background:rgba(255,255,255,.03);border-radius:13px;overflow:hidden;border:1px solid rgba(255,255,255,.1);overflow-x:auto;}
+.rtbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:340px;}
+.rtbl th{background:rgba(255,255,255,.07);padding:8px 11px;text-align:left;font-weight:600;font-size:10px;letter-spacing:.05em;color:var(--g400);}
+.rtbl td{padding:8px 11px;border-bottom:1px solid rgba(255,255,255,.05);color:#ddd;}
+.rtbl tr:last-child td{border-bottom:none;}
+.rtbl tr:hover td{background:rgba(245,184,0,.06);}
+.rgrphdr td{background:rgba(245,184,0,.12);color:var(--a200);font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:.06em;padding:8px 11px;}
+.rjhdr td{background:linear-gradient(90deg,rgba(245,184,0,.22),rgba(245,120,0,.15));color:var(--a400);font-family:'Syne',sans-serif;font-size:13px;font-weight:800;letter-spacing:.08em;padding:10px 11px;text-transform:uppercase;}
+.rkhdr td{background:rgba(255,255,255,.06);color:#ccc;font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:.05em;padding:7px 11px 7px 20px;}
+
+/* TOAST */
+.toast{position:fixed;bottom:1.25rem;right:1.25rem;left:1.25rem;max-width:320px;margin:auto;background:#222;border:1px solid rgba(255,255,255,.15);color:#fff;padding:11px 18px;border-radius:10px;font-size:12.5px;font-weight:500;z-index:9999;opacity:0;transform:translateY(12px);transition:all .26s;pointer-events:none;text-align:center;}
+.toast.on{opacity:1;transform:translateY(0);}
+
+/* MISC */
+.div{height:1px;background:rgba(255,255,255,.08);margin:1.1rem 0;}
+.al{padding:10px 13px;border-radius:8px;font-size:12.5px;margin-bottom:.8rem;line-height:1.5;}
+.al-w{background:rgba(245,184,0,.1);color:var(--a200);border:1px solid rgba(245,184,0,.2);}
+.al-i{background:rgba(59,130,246,.1);color:#93c5fd;border:1px solid rgba(59,130,246,.2);}
+.al-e{background:rgba(220,53,69,.1);color:#f87171;border:1px solid rgba(220,53,69,.2);}
+.fr{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;}
+.fb{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;}
+.mt1{margin-top:.85rem;}.mb1{margin-bottom:.85rem;}
+.tsm{font-size:11.5px;}.tmut{color:var(--g400);}
+.chip{display:inline-block;padding:2px 8px;border-radius:100px;font-size:10px;font-weight:600;}
+.cbad{background:rgba(220,53,69,.2);color:#f87171;}
+.cok{background:rgba(245,184,0,.15);color:var(--a400);}
+.cnice{background:rgba(245,120,0,.15);color:var(--o400);}
+.cgood{background:rgba(74,222,128,.15);color:#4ade80;}
+.cgreat{background:rgba(34,197,94,.2);color:#22c55e;}
+.qbox{background:rgba(245,184,0,.08);border-left:3px solid var(--a400);padding:.9rem 1.1rem;border-radius:0 9px 9px 0;font-style:italic;color:var(--a200);margin:1.1rem 0;font-size:.88rem;text-align:left;line-height:1.6;}
+.lock-ic{font-size:2.8rem;margin-bottom:.9rem;}
+.pwatts{font-size:11px;color:var(--g400);margin-top:.45rem;text-align:center;}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;}
+
+/* RESPONSIVE */
+@media(max-width:480px){
+  .hdr{padding:.6rem .9rem;}
+  .logo{width:30px;height:30px;font-size:12px;}
+  .bsm{padding:5px 9px;font-size:10px;}
+  .fc{padding:1.1rem;}
+  .qcrd{padding:.95rem;}
+  .sgrid{grid-template-columns:1fr;}
+  .h-cards{grid-template-columns:1fr;}
+  .idcard{padding:1.25rem;}
+  .cl{padding:1.1rem .9rem 3rem;}
+  .qcard{padding:.9rem;}
+}
+@media(min-width:1024px){
+  .cl{max-width:900px;}
+  .qpi{max-width:720px;}
+  .h-cards{grid-template-columns:repeat(3,1fr);max-width:600px;}
+}
+@media(min-width:1440px){.cl{max-width:1080px;}}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+
+<!-- ======= HOME ======= -->
+<div id="ph" class="page active">
+  <div class="h-badge">✦ BAMAS SKADA PLATFORM</div>
+  <h1 class="h-title">EBS<br><span>Exam</span></h1>
+  <p class="h-sub">Platform ujian interaktif Bamas Skada. Buat soal, bagikan kode, lihat hasil.</p>
+  <div class="h-cards" id="home-cards">
+    <div class="h-card" onclick="goCreatorPw()">
+      <div class="h-card-ic">✏️</div>
+      <div class="h-card-tt">Pembuat Soal</div>
+      <div class="h-card-ds">Buat soal, generate link & kode</div>
+    </div>
+    <div class="h-card" onclick="goTo('psc')">
+      <div class="h-card-ic">📝</div>
+      <div class="h-card-tt">Kerjakan Soal</div>
+      <div class="h-card-ds">Masukkan kode dan mulai ujian</div>
+    </div>
+    <div class="h-card" onclick="goTo('pvr')">
+      <div class="h-card-ic">📊</div>
+      <div class="h-card-tt">Lihat Hasil</div>
+      <div class="h-card-ds">Rekap nilai semua peserta</div>
+    </div>
+  </div>
+  <div class="h-credit">Made with ❤️ by Zenlygo</div>
+</div>
+
+<!-- ======= PASSWORD ======= -->
+<div id="ppw" class="page">
+  <div class="hdr">
+    <div class="logo">E</div>
+    <div class="logo-t"><div class="tt">EBS Exam</div><div class="ts">AKSES PEMBUAT SOAL</div></div>
+    <div class="hdr-r"><button class="btn bs bsm" onclick="goTo('ph')">← Kembali</button></div>
+  </div>
+  <div class="pi">
+    <div class="fc" style="max-width:380px;text-align:center">
+      <div class="lock-ic">🔒</div>
+      <div class="ft">Mode Pembuat Soal</div>
+      <div class="fs">Masukkan password untuk mengakses fitur pembuat soal</div>
+      <div class="fg" style="text-align:left">
+        <label>Password</label>
+        <div class="pw-wr">
+          <input type="password" id="pw-inp" placeholder="Masukkan password..." onkeydown="if(event.key==='Enter')chkPw()" autocomplete="off"/>
+          <button class="pw-eye" onclick="togPw()" id="pw-eye" type="button">🙈</button>
+        </div>
+      </div>
+      <div class="al al-e" id="pw-err" style="display:none">❌ Password salah!</div>
+      <div class="pwatts" id="pw-att"></div>
+      <button class="btn bp bfull mt1" onclick="chkPw()">🔓 Masuk</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======= CREATOR INFO ======= -->
+<div id="pci" class="page">
+  <div class="hdr">
+    <div class="logo">E</div>
+    <div class="logo-t"><div class="tt">EBS Exam</div><div class="ts">PEMBUAT SOAL</div></div>
+    <div class="hdr-r"><button class="btn bs bsm" onclick="goTo('ph')">← Beranda</button></div>
+  </div>
+  <div class="pi">
+    <div class="fc">
+      <div class="ft">Buat Ujian Baru</div>
+      <div class="fs">Isi informasi ujian terlebih dahulu</div>
+      <div class="fg"><label>Nama Ujian / Judul</label><input type="text" id="e-title" placeholder="Contoh: UTS Semester 1 RPL"/></div>
+      <div class="fg">
+        <label>Kode Ujian <span style="color:var(--g600);font-size:10px">(maks.8 karakter, huruf & angka)</span></label>
+        <input type="text" id="e-code" placeholder="Contoh: SAP11" maxlength="8" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')"/>
+      </div>
+      <div class="fg"><label>Waktu per Soal (detik)</label><input type="number" id="e-timer" value="30" min="10" max="300"/></div>
+
+      <div class="fr mt1">
+        <button class="btn bs" onclick="goTo('ph')">← Kembali</button>
+        <button class="btn bp" onclick="goCr()">Lanjut Buat Soal →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= CREATOR QUESTIONS ======= -->
+<div id="pcr" class="page">
+  <div class="hdr">
+    <div class="logo">E</div>
+    <div class="logo-t"><div class="tt" id="cr-title">EBS Exam</div><div class="ts" id="cr-code">KODE: —</div></div>
+    <div class="hdr-r">
+      <button class="btn bs bsm" onclick="goTo('pci')">← Edit Info</button>
+      <button class="breset" onclick="cfmReset()">🗑 Hapus Semua</button>
+      <button class="btn bp bsm" onclick="genExam()">⚡ Generate</button>
+    </div>
+  </div>
+  <div class="cl">
+    <div class="fb mb1"><div class="sh" style="margin-bottom:0">Daftar Soal</div><span class="tsm tmut" id="q-cnt">0 soal</span></div>
+    <div id="q-container"></div>
+    <button class="qadd" onclick="addQ()">＋ Tambah Soal</button>
+  </div>
+</div>
+
+<!-- ======= GENERATED ======= -->
+<div id="pgen" class="page">
+  <div class="hdr">
+    <div class="logo">E</div>
+    <div class="logo-t"><div class="tt">Link Ujian</div><div class="ts">BERHASIL DIGENERATE</div></div>
+  </div>
+  <div class="pi">
+    <div class="fc" style="max-width:580px">
+      <div class="ft">✅ Link Ujian Siap!</div>
+      <div class="fs">Bagikan pesan di bawah kepada peserta</div>
+      <div class="smsg" id="share-msg"></div>
+      <button class="btn bp bfull mb1" onclick="copyShare()">📋 Salin Pesan & Link</button>
+      <div class="div"></div>
+      <div style="font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;color:#fff;margin-bottom:.45rem">Rekap Hasil Peserta</div>
+      <button class="btn bs bfull" onclick="goTo('pvr')">📊 Lihat Hasil Peserta</button>
+      <div class="fr mt1">
+        <button class="btn bg" onclick="goTo('pcr')">← Edit Soal</button>
+        <button class="btn bg" onclick="goTo('ph')">🏠 Beranda</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= STUDENT CODE ======= -->
+<div id="psc" class="page">
+  <div class="hdr">
+    <div class="logo">E</div>
+    <div class="logo-t"><div class="tt">EBS Exam</div><div class="ts">PESERTA UJIAN</div></div>
+    <div class="hdr-r"><button class="btn bs bsm" onclick="goTo('ph')">← Beranda</button></div>
+  </div>
+  <div class="pi">
+    <div class="fc">
+      <div class="ft">Masukkan Kode Ujian</div>
+      <div class="fs">Minta kode ujian kepada guru atau pembuat soal kamu</div>
+      <div class="fg"><label>Kode Ujian</label>
+        <input type="text" id="s-code" placeholder="Contoh: SAP11" maxlength="8"
+          oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')"
+          onkeydown="if(event.key==='Enter')enterCode()"/>
+      </div>
+      <div class="fr mt1">
+        <button class="btn bs" onclick="goTo('ph')">← Kembali</button>
+        <button class="btn bp" onclick="enterCode()">Lanjut →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= STUDENT IDENTITY ======= -->
+<div id="psi" class="page">
+  <div class="hdr">
+    <div class="logo">E</div>
+    <div class="logo-t"><div class="tt" id="si-title"></div><div class="ts" id="si-code"></div></div>
+  </div>
+  <div class="pi">
+    <div class="fc">
+      <div class="ft">Data Diri Peserta</div>
+      <div class="fs">Isi data diri dengan lengkap dan benar</div>
+      <div class="fg"><label>Nama Lengkap</label><input type="text" id="s-name" placeholder="Contoh: Susilo Kuryono Sengkawi"/></div>
+      <div class="fg"><label>Jurusan</label>
+        <div class="pg" id="pills-j">
+          <div class="pill" onclick="selPill('j','RPL',this)">RPL</div>
+          <div class="pill" onclick="selPill('j','TKJ',this)">TKJ</div>
+          <div class="pill" onclick="selPill('j','DKV',this)">DKV</div>
+          <div class="pill" onclick="selPill('j','BDP',this)">BDP</div>
+          <div class="pill" onclick="selPill('j','AKL',this)">AKL</div>
+          <div class="pill" onclick="selPill('j','MPLB',this)">MPLB</div>
+          <div class="pill" onclick="selPill('j','LP',this)">LP</div>
+        </div>
+      </div>
+      <div class="fg"><label>Kelas</label>
+        <div class="pg" id="pills-k">
+          <div class="pill" onclick="selPill('k','X',this)">Kelas X</div>
+          <div class="pill" onclick="selPill('k','XI',this)">Kelas XI</div>
+        </div>
+      </div>
+      <div class="fr mt1">
+        <button class="btn bs" onclick="goTo('psc')">← Kembali</button>
+        <button class="btn bp" onclick="cfmId()">Konfirmasi →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= CONFIRM IDENTITY ======= -->
+<div id="pcid" class="page">
+  <div class="hdr">
+    <div class="logo">E</div>
+    <div class="logo-t"><div class="tt">Konfirmasi Data</div><div class="ts">CEK SEBELUM MULAI</div></div>
+  </div>
+  <div class="pi">
+    <div class="idcard">
+      <div class="idav" id="cid-av"></div>
+      <div class="idname" id="cid-name"></div>
+      <div class="idcls" id="cid-cls"></div>
+      <div class="al al-i" style="font-size:12px;margin-bottom:1.25rem;text-align:left">
+        Pastikan nama, kelas, dan jurusan sudah benar. Kamu tidak bisa mengubah ini setelah mulai ujian.
+      </div>
+      <div class="fr" style="justify-content:center">
+        <button class="btn bs" onclick="goTo('psi')">← Perbaiki</button>
+        <button class="btn bp" onclick="startExam()">Mulai Ujian →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= QUESTION ======= -->
+<div id="pq" class="page">
+  <div class="twrap">
+    <div class="tbar" id="t-bar" style="width:100%"></div>
+    <div class="tnum" id="t-num">30</div>
+  </div>
+  <div class="hdr" style="padding:.6rem 1.25rem">
+    <div class="logo" style="width:28px;height:28px;font-size:11px">E</div>
+    <div class="logo-t"><div class="tt" style="font-size:12px" id="q-etitle"></div><div class="ts" id="q-sinfo" style="font-size:8.5px"></div></div>
+  </div>
+  <div class="qpi">
+    <div class="qprog">
+      <div class="qptrack"><div class="qpfill" id="qp-fill"></div></div>
+      <span class="qplbl" id="qp-lbl"></span>
+    </div>
+    <div class="qcrd">
+      <div class="qbadge" id="q-badge"></div>
+      <div id="q-multi-hint" class="multi-hint" style="display:none">⚡ Pilihan Ganda Kompleks — pilih semua jawaban yang benar</div>
+      <div class="qtxt" id="q-txt"></div>
+      <img id="q-img" class="qtxt-img" style="display:none" src="" alt=""/>
+      <div class="aopts" id="q-opts"></div>
+    </div>
+    <div style="display:flex;justify-content:flex-end">
+      <button class="btn bp" id="q-next" onclick="nextQ()">Jawab & Lanjut →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======= RESULT ======= -->
+<div id="pres" class="page">
+  <div class="hdr">
+    <div class="logo">E</div>
+    <div class="logo-t"><div class="tt">Hasil Ujian</div><div class="ts">EBS EXAM</div></div>
+  </div>
+  <div class="pi">
+    <div class="idcard">
+      <div class="idav" id="r-av"></div>
+      <div class="idname" id="r-name"></div>
+      <div class="idcls" id="r-cls"></div>
+      <div class="sbig" id="r-score"></div>
+      <div class="slbl" id="r-lbl"></div>
+      <div class="sdet" id="r-det"></div>
+      <div class="qbox" id="r-quote"></div>
+      <button class="btn bp bfull" onclick="doneRes()">✅ Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======= DONE ======= -->
+<div id="pdone" class="page">
+  <div class="hdr">
+    <div class="logo">E</div>
+    <div class="logo-t"><div class="tt">EBS Exam</div><div class="ts">TERIMA KASIH</div></div>
+  </div>
+  <div class="pi" style="text-align:center">
+    <div style="font-size:3.2rem;margin-bottom:1.1rem">🎉</div>
+    <div class="ft" style="margin-bottom:.4rem">Terima kasih sudah mengerjakan soal EBS!</div>
+    <div class="qbox" id="done-q" style="max-width:400px;margin:1rem auto"></div>
+    <div class="fr" style="justify-content:center;margin-top:1.1rem">
+      <button class="btn bp" onclick="goTo('ph')">🏠 Kembali ke Beranda</button>
+    </div>
+    <p class="tsm tmut" style="margin-top:1.5rem">Made with ❤️ by Zenlygo</p>
+  </div>
+</div>
+
+<!-- ======= VIEW RESULTS ======= -->
+<div id="pvr" class="page">
+  <div class="hdr">
+    <div class="logo">E</div>
+    <div class="logo-t"><div class="tt">Rekap Hasil</div><div class="ts">SEMUA PESERTA</div></div>
+    <div class="hdr-r">
+      <button class="btn bs bsm" onclick="renderVR()">↺ Refresh</button>
+      <button class="btn bs bsm" onclick="goTo('ph')">← Beranda</button>
+    </div>
+  </div>
+  <div class="cl">
+    <div class="fb mb1"><div class="sh" style="margin-bottom:0">Pilih Kode Ujian</div></div>
+    <div id="vr-pills" class="pg" style="margin-bottom:1.1rem"></div>
+    <div id="vr-table"><div class="al al-i">Memuat data...</div></div>
+  </div>
+</div>
+
+<script>
+// ===== CONSTANTS =====
+const SK='ebs_ex_v4', RK='ebs_res_v4', PW='EBSExamBamasSkada1233';
+
+// ===== STATE =====
+let S={
+  cur:'ph',
+  ex:{title:'',code:'',timer:30,qtype:'single',questions:[]},
+  sEx:null, sInfo:{name:'',j:'',k:''},
+  qi:0, ans:[], timerIv:null, tLeft:30,
+  selJ:'', selK:'',
+  pwTries:0, pwLocked:false, pwUntil:0,
+  urlExams:{}, studentMode:false
+};
+
+const QT=[
+  "Kesuksesan bukan tentang seberapa cepat berlari, tapi seberapa jauh bisa bertahan.",
+  "Setiap langkah kecilmu hari ini adalah fondasi kesuksesan masa depanmu.",
+  "Ilmu yang baik adalah yang memberi manfaat bagi diri sendiri dan orang lain.",
+  "Belajar bukan hanya tentang nilai, tapi tentang karakter yang terbentuk.",
+  "Tidak ada usaha yang sia-sia, setiap tetes keringat pasti berbuah manis.",
+  "Percayalah pada prosesmu, bintang pun butuh kegelapan untuk bersinar.",
+  "Semangat belajarmu hari ini adalah bekalmu untuk hari esok.",
+  "Jadilah orang yang selalu haus akan ilmu dan cinta akan kebaikan.",
+  "Setiap hari adalah kesempatan baru untuk menjadi lebih baik dari kemarin.",
+  "Jangan takut gagal, takutlah jika kamu tidak pernah mencoba."
+];
+const rndQ=()=>QT[Math.floor(Math.random()*QT.length)];
+
+// ===== UTILS =====
+function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function toast(m,d=2800){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),d);}
+function ldEx(){try{return JSON.parse(localStorage.getItem(SK)||'{}');}catch(e){return{};}}
+function svEx(d){try{localStorage.setItem(SK,JSON.stringify(d));}catch(e){}}
+function ldRes(){try{return JSON.parse(localStorage.getItem(RK)||'{}');}catch(e){return{};}}
+function svRes(d){try{localStorage.setItem(RK,JSON.stringify(d));}catch(e){}}
+
+// ===== NAV =====
+function goTo(p){
+  document.getElementById(S.cur).classList.remove('active');
+  document.getElementById(p).classList.add('active');
+  S.cur=p; window.scrollTo(0,0);
+  if(p==='pvr')renderVR();
+}
+
+// ===== PASSWORD =====
+function goCreatorPw(){
+  S.pwTries=0;
+  document.getElementById('pw-inp').value='';
+  document.getElementById('pw-err').style.display='none';
+  document.getElementById('pw-att').textContent='';
+  goTo('ppw');
+  setTimeout(()=>document.getElementById('pw-inp').focus(),300);
+}
+function togPw(){
+  const i=document.getElementById('pw-inp'),b=document.getElementById('pw-eye');
+  if(i.type==='password'){i.type='text';b.textContent='🙉';}else{i.type='password';b.textContent='🙈';}
+}
+function chkPw(){
+  if(S.pwLocked){
+    const r=Math.ceil((S.pwUntil-Date.now())/1000);
+    if(r>0){toast('⏳ Tunggu '+r+' detik');return;}
+    else{S.pwLocked=false;S.pwTries=0;}
+  }
+  const inp=document.getElementById('pw-inp'),err=document.getElementById('pw-err'),att=document.getElementById('pw-att');
+  const v=inp.value;
+  if(!v){inp.classList.add('err');setTimeout(()=>inp.classList.remove('err'),400);return;}
+  if(v===PW){
+    err.style.display='none';S.pwTries=0;inp.value='';goTo('pci');
+  }else{
+    S.pwTries++;inp.value='';inp.classList.add('err');setTimeout(()=>inp.classList.remove('err'),400);
+    err.style.display='block';
+    if(S.pwTries>=5){
+      S.pwLocked=true;S.pwUntil=Date.now()+30000;
+      err.textContent='❌ Terlalu banyak percobaan. Tunggu 30 detik.';att.textContent='';
+      setTimeout(()=>{S.pwLocked=false;S.pwTries=0;err.style.display='none';att.textContent='';},30000);
+    }else{att.textContent='Sisa percobaan: '+(5-S.pwTries)+'/5';}
+  }
+}
+
+// ===== CREATOR =====
+
+function goCr(){
+  const title=document.getElementById('e-title').value.trim();
+  const code=document.getElementById('e-code').value.trim();
+  const timer=parseInt(document.getElementById('e-timer').value)||30;
+  if(!title){toast('⚠️ Nama ujian harus diisi');return;}
+  if(!code||code.length<2){toast('⚠️ Kode ujian minimal 2 karakter');return;}
+  if(timer<10){toast('⚠️ Waktu minimal 10 detik');return;}
+  S.ex={...S.ex,title,code,timer};
+  document.getElementById('cr-title').textContent=title;
+  document.getElementById('cr-code').textContent='KODE: '+code;
+  if(S.ex.questions.length===0)addQ();else renderQs();
+  goTo('pcr');
+}
+
+let qCtr=0;
+function addQ(){
+  const id=++qCtr;
+  S.ex.questions.push({id,text:'',img:null,type:'single',options:[
+    {text:'',img:null,correct:false},{text:'',img:null,correct:false}
+  ]});
+  renderQs();
+  setTimeout(()=>window.scrollTo(0,document.body.scrollHeight),80);
+}
+function cfmReset(){
+  if(confirm('⚠️ Yakin hapus SEMUA soal?\n\nData hasil peserta tidak terpengaruh.')){
+    S.ex.questions=[];qCtr=0;addQ();toast('🗑 Semua soal dihapus');
+  }
+}
+
+function renderQs(){
+  const c=document.getElementById('q-container'),qs=S.ex.questions;
+  document.getElementById('q-cnt').textContent=qs.length+' soal';
+  c.innerHTML='';
+  qs.forEach((q,qi)=>{
+    const div=document.createElement('div');div.className='qcard';
+    const isMulti=q.type==='multi';
+    let optHtml=q.options.map((o,oi)=>`
+      <li class="orow">
+        <span style="font-size:11px;color:var(--g400);min-width:16px;font-weight:600">${String.fromCharCode(65+oi)}.</span>
+        <input type="text" value="${esc(o.text)}" placeholder="Pilihan ${String.fromCharCode(65+oi)}" onchange="updOpt(${q.id},${oi},'text',this.value)"/>
+        <button class="ochk${o.correct?' on':''}" title="${isMulti?'Toggle benar':'Jawaban benar'}" onclick="togCorr(${q.id},${oi},${isMulti})">${isMulti?'✓':'●'}</button>
+        <button class="odel" onclick="delOpt(${q.id},${oi})">×</button>
+      </li>
+      <li style="list-style:none;padding-left:18px;margin-bottom:4px">
+        ${o.img?`<img src="${o.img}" class="img-preview"/><button class="img-del-btn" onclick="delOptImg(${q.id},${oi})">× Hapus gambar</button>`
+        :`<label class="img-upload-area" onclick="trigOptImg(${q.id},${oi})">
+            <span style="font-size:1.1rem">🖼</span>
+            <span style="font-size:11px;color:var(--g400)">Tambah gambar pilihan (opsional)</span>
+            <input type="file" id="opt-img-${q.id}-${oi}" accept="image/*" onchange="handleOptImg(${q.id},${oi},this)"/>
+          </label>`}
+      </li>`).join('');
+    div.innerHTML=`
+      <div class="qhdr">
+        <span class="qnum">Soal ${qi+1}</span>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+          <div class="qtype-toggle">
+            <button class="qtype-btn${!isMulti?' qtype-on':''}" onclick="setQType(${q.id},'single')">● Tunggal</button>
+            <button class="qtype-btn${isMulti?' qtype-on qtype-multi':''}" onclick="setQType(${q.id},'multi')">⚡ Kompleks</button>
+          </div>
+          <button class="btn bd bsm" onclick="delQ(${q.id})">Hapus</button>
+        </div>
+      </div>
+      <div class="fg" style="margin-bottom:.4rem">
+        <label>Pertanyaan</label>
+        <textarea placeholder="Tulis pertanyaan di sini..." onchange="updQTxt(${q.id},this.value)">${esc(q.text)}</textarea>
+      </div>
+      ${q.img?`<div style="margin-bottom:.6rem"><img src="${q.img}" class="img-preview"/><button class="img-del-btn" onclick="delQImg(${q.id})">× Hapus gambar soal</button></div>`
+      :`<label class="img-upload-area" style="margin-bottom:.6rem" onclick="trigQImg(${q.id})">
+          <span style="font-size:1.1rem">🖼</span>
+          <span style="font-size:11px;color:var(--g400)">Tambah gambar untuk soal ini (opsional)</span>
+          <input type="file" id="q-img-${q.id}" accept="image/*" onchange="handleQImg(${q.id},this)"/>
+        </label>`}
+      <label style="margin-bottom:4px;display:block">Pilihan Jawaban ${isMulti?'<span class="multi-badge">⚡ bisa pilih lebih dari 1</span>':''}</label>
+      <ul class="olist">${optHtml}</ul>
+      <button class="oadd" onclick="addOpt(${q.id})">＋ Tambah Pilihan</button>`;
+    c.appendChild(div);
+  });
+}
+
+// Image handlers
+function trigQImg(id){document.getElementById('q-img-'+id)?.click();}
+function trigOptImg(id,oi){document.getElementById('opt-img-'+id+'-'+oi)?.click();}
+function handleQImg(id,inp){
+  if(!inp.files[0])return;
+  const r=new FileReader();r.onload=e=>{
+    const q=S.ex.questions.find(q=>q.id===id);if(q){q.img=e.target.result;renderQs();}
+  };r.readAsDataURL(inp.files[0]);
+}
+function handleOptImg(id,oi,inp){
+  if(!inp.files[0])return;
+  const r=new FileReader();r.onload=e=>{
+    const q=S.ex.questions.find(q=>q.id===id);if(q&&q.options[oi]){q.options[oi].img=e.target.result;renderQs();}
+  };r.readAsDataURL(inp.files[0]);
+}
+function delQImg(id){const q=S.ex.questions.find(q=>q.id===id);if(q){q.img=null;renderQs();}}
+function delOptImg(id,oi){const q=S.ex.questions.find(q=>q.id===id);if(q&&q.options[oi]){q.options[oi].img=null;renderQs();}}
+
+function updQTxt(id,v){const q=S.ex.questions.find(q=>q.id===id);if(q)q.text=v;}
+function updOpt(id,oi,f,v){const q=S.ex.questions.find(q=>q.id===id);if(q&&q.options[oi])q.options[oi][f]=v;}
+function togCorr(id,oi,isMulti){
+  const q=S.ex.questions.find(q=>q.id===id);if(!q)return;
+  if(isMulti){q.options[oi].correct=!q.options[oi].correct;}
+  else{q.options.forEach((o,i)=>o.correct=i===oi?!o.correct:false);}
+  renderQs();
+}
+function setQType(id,type){
+  const q=S.ex.questions.find(q=>q.id===id);if(!q||q.type===type)return;
+  q.type=type;
+  // Reset ke max 1 jawaban benar saat balik ke tunggal
+  if(type==='single'){
+    let found=false;
+    q.options.forEach(o=>{if(o.correct&&found)o.correct=false;else if(o.correct)found=true;});
+  }
+  renderQs();
+}
+function delOpt(id,oi){
+  const q=S.ex.questions.find(q=>q.id===id);
+  if(!q||q.options.length<=2){toast('⚠️ Minimal 2 pilihan');return;}
+  q.options.splice(oi,1);renderQs();
+}
+function addOpt(id){
+  const q=S.ex.questions.find(q=>q.id===id);if(!q)return;
+  if(q.options.length>=6){toast('⚠️ Maksimal 6 pilihan');return;}
+  q.options.push({text:'',img:null,correct:false});renderQs();
+}
+function delQ(id){
+  if(S.ex.questions.length<=1){toast('⚠️ Minimal 1 soal');return;}
+  S.ex.questions=S.ex.questions.filter(q=>q.id!==id);renderQs();
+}
+
+// ===== GENERATE =====
+function genExam(){
+  const qs=S.ex.questions;
+  for(let i=0;i<qs.length;i++){
+    const q=qs[i];
+    if(!q.text.trim()){toast(`⚠️ Teks soal ${i+1} belum diisi`);return;}
+    if(!q.options.some(o=>o.correct)){toast(`⚠️ Soal ${i+1} belum punya jawaban benar`);return;}
+    for(let j=0;j<q.options.length;j++)if(!q.options[j].text.trim()){toast(`⚠️ Soal ${i+1} pilihan ${String.fromCharCode(65+j)} kosong`);return;}
+  }
+  const data={title:S.ex.title,code:S.ex.code,timer:S.ex.timer,questions:S.ex.questions,ts:Date.now()};
+  // Save locally for creator
+  const exs=ldEx();exs[S.ex.code]=data;svEx(exs);
+  // Encode full exam data into URL so ANY device can access it
+  let enc;
+  try{enc=btoa(unescape(encodeURIComponent(JSON.stringify(data))));}
+  catch(e){enc=btoa(JSON.stringify(data));}
+  const base=location.href.split('?')[0].split('#')[0];
+  const link=base+'?d='+enc;
+  // Creator link (full access) — just the base URL, they use their localStorage
+  const creatorLink=base;
+  const msg=`Assalamualaikum, ayo teman-teman saatnya quiz TIME YAYYY 🎉\nSilahkan klik link di bawah ini untuk mengerjakan ujian:\n\n${link}\n\nKode Soal: ${S.ex.code}\n\nSelamat Mengerjakan! 📝`;
+  document.getElementById('share-msg').textContent=msg;
+  window._shareMsg=msg;
+  goTo('pgen');
+}
+function copyShare(){
+  const t=window._shareMsg||'';
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('✅ Pesan disalin!')).catch(()=>fbCopy(t));
+  else fbCopy(t);
+}
+function fbCopy(t){
+  const ta=document.createElement('textarea');ta.value=t;
+  ta.style.cssText='position:fixed;left:-9999px;top:-9999px';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');toast('✅ Pesan disalin!');}catch(e){toast('❌ Gagal menyalin');}
+  document.body.removeChild(ta);
+}
+
+// ===== STUDENT FLOW =====
+function enterCode(){
+  const code=document.getElementById('s-code').value.trim().toUpperCase();
+  if(!code){toast('⚠️ Masukkan kode ujian');return;}
+  // Priority: URL-embedded exam first, then localStorage
+  let exam=S.urlExams[code]||(ldEx()[code]||null);
+  if(!exam){toast('❌ Kode ujian tidak ditemukan!');return;}
+  S.sEx=exam;
+  document.getElementById('si-title').textContent=exam.title;
+  document.getElementById('si-code').textContent='KODE: '+code;
+  S.selJ='';S.selK='';
+  document.querySelectorAll('#pills-j .pill,#pills-k .pill').forEach(p=>p.classList.remove('on'));
+  document.getElementById('s-name').value='';
+  goTo('psi');
+}
+function selPill(t,v,el){
+  const g=t==='j'?'pills-j':'pills-k';
+  document.querySelectorAll('#'+g+' .pill').forEach(p=>p.classList.remove('on'));
+  el.classList.add('on');
+  if(t==='j')S.selJ=v;else S.selK=v;
+}
+function cfmId(){
+  const name=document.getElementById('s-name').value.trim();
+  if(!name){toast('⚠️ Nama lengkap harus diisi');return;}
+  if(!S.selJ){toast('⚠️ Pilih jurusan');return;}
+  if(!S.selK){toast('⚠️ Pilih kelas');return;}
+  S.sInfo={name,j:S.selJ,k:S.selK};
+  const ini=name.split(' ').slice(0,2).map(w=>w[0]||'').join('').toUpperCase();
+  document.getElementById('cid-av').textContent=ini;
+  document.getElementById('cid-name').textContent=name;
+  document.getElementById('cid-cls').textContent=S.selK+'-'+S.selJ;
+  goTo('pcid');
+}
+
+// ===== EXAM =====
+function startExam(){
+  S.qi=0;S.ans=S.sEx.questions.map(()=>({selected:[],locked:false}));
+  document.getElementById('q-etitle').textContent=S.sEx.title;
+  document.getElementById('q-sinfo').textContent=S.sInfo.name+' | '+S.sInfo.k+'-'+S.sInfo.j;
+  renderQ();goTo('pq');startTimer();
+}
+function renderQ(){
+  const q=S.sEx.questions[S.qi],tot=S.sEx.questions.length;
+  document.getElementById('q-badge').textContent='Soal '+(S.qi+1)+' dari '+tot;
+  document.getElementById('q-txt').textContent=q.text;
+  // Question image
+  const qImg=document.getElementById('q-img');
+  if(q.img){qImg.src=q.img;qImg.style.display='block';}else{qImg.style.display='none';}
+  document.getElementById('qp-fill').style.width=(S.qi/tot*100)+'%';
+  document.getElementById('qp-lbl').textContent=(S.qi+1)+'/'+tot;
+  const isMulti=q.type==='multi';
+  document.getElementById('q-multi-hint').style.display=isMulti?'flex':'none';
+  const oc=document.getElementById('q-opts');oc.innerHTML='';
+  q.options.forEach((o,i)=>{
+    const sel=S.ans[S.qi].selected.includes(i);
+    const div=document.createElement('div');
+    div.className='aopt'+(sel?(isMulti?' multi-sel':' sel'):'');
+    let inner=`<div class="altr">${String.fromCharCode(65+i)}</div><div style="flex:1"><div class="atxt">${esc(o.text)}</div>`;
+    if(o.img)inner+=`<img src="${o.img}" class="aopt-img"/>`;
+    inner+=`</div>`;
+    div.innerHTML=inner;
+    div.onclick=()=>selAns(i,isMulti);
+    oc.appendChild(div);
+  });
+  document.getElementById('q-next').textContent=S.qi<tot-1?'Jawab & Lanjut →':'Selesai & Lihat Hasil';
+}
+function selAns(i,isMulti){
+  const a=S.ans[S.qi];
+  if(isMulti){
+    const idx=a.selected.indexOf(i);
+    if(idx>=0)a.selected.splice(idx,1);else a.selected.push(i);
+  }else{a.selected=[i];}
+  renderQ();
+}
+function startTimer(){
+  clearInterval(S.timerIv);S.tLeft=S.sEx.timer;updTimer();
+  S.timerIv=setInterval(()=>{S.tLeft--;updTimer();if(S.tLeft<=0){clearInterval(S.timerIv);nextQ(true);}},1000);
+}
+function updTimer(){
+  const t=S.tLeft,tot=S.sEx.timer;
+  document.getElementById('t-bar').style.width=(t/tot*100)+'%';
+  const d=document.getElementById('t-num');d.textContent=t+'s';d.classList.toggle('urg',t<=5);
+}
+function nextQ(){
+  clearInterval(S.timerIv);
+  if(S.qi<S.sEx.questions.length-1){S.qi++;renderQ();startTimer();}else{finishExam();}
+}
+function finishExam(){
+  clearInterval(S.timerIv);
+  let correct=0;
+  S.sEx.questions.forEach((q,i)=>{
+    const sel=S.ans[i].selected;
+    const corrIdx=q.options.map((o,j)=>o.correct?j:-1).filter(j=>j>=0);
+    if(q.type==='multi'){
+      // Correct if selected set exactly matches correct set
+      if(sel.length===corrIdx.length&&corrIdx.every(c=>sel.includes(c)))correct++;
+    }else{
+      if(sel.length===1&&q.options[sel[0]]&&q.options[sel[0]].correct)correct++;
+    }
+  });
+  const tot=S.sEx.questions.length,pct=Math.round(correct/tot*100);
+  const{lbl,cls}=scoreInfo(pct);
+  const res=ldRes();const code=S.sEx.code;
+  if(!res[code])res[code]=[];
+  res[code].push({name:S.sInfo.name,j:S.sInfo.j,k:S.sInfo.k,score:pct,correct,total:tot,lbl,ts:Date.now()});
+  svRes(res);
+  const ini=S.sInfo.name.split(' ').slice(0,2).map(w=>w[0]||'').join('').toUpperCase();
+  document.getElementById('r-av').textContent=ini;
+  document.getElementById('r-name').textContent=S.sInfo.name;
+  document.getElementById('r-cls').textContent=S.sInfo.k+'-'+S.sInfo.j;
+  document.getElementById('r-score').textContent=pct;
+  document.getElementById('r-lbl').textContent=lbl;
+  document.getElementById('r-lbl').className='slbl '+cls;
+  document.getElementById('r-det').textContent=correct+' benar dari '+tot+' soal';
+  document.getElementById('r-quote').textContent=rndQ();
+  goTo('pres');
+}
+function scoreInfo(p){
+  if(p>=90)return{lbl:'VERY GOOD 🌟',cls:'sgreat'};
+  if(p>=75)return{lbl:'GOOD 👍',cls:'sgood'};
+  if(p>=60)return{lbl:'NICE 😊',cls:'snice'};
+  if(p>=40)return{lbl:'OK 😐',cls:'sok'};
+  return{lbl:'BAD 😟',cls:'sbad'};
+}
+function chipLbl(p){
+  if(p>=90)return'<span class="chip cgreat">Very Good</span>';
+  if(p>=75)return'<span class="chip cgood">Good</span>';
+  if(p>=60)return'<span class="chip cnice">Nice</span>';
+  if(p>=40)return'<span class="chip cok">OK</span>';
+  return'<span class="chip cbad">Bad</span>';
+}
+function doneRes(){document.getElementById('done-q').textContent=rndQ();goTo('pdone');}
+
+// ===== VIEW RESULTS =====
+function renderVR(){
+  const exs=ldEx(),res=ldRes(),codes=Object.keys(exs);
+  const pg=document.getElementById('vr-pills');pg.innerHTML='';
+  if(!codes.length){document.getElementById('vr-table').innerHTML='<div class="al al-w">Belum ada ujian dibuat.</div>';return;}
+  codes.forEach((code,i)=>{
+    const pill=document.createElement('div');
+    pill.className='pill'+(i===0?' on':'');
+    pill.textContent=code+' — '+exs[code].title;
+    pill.onclick=()=>{
+      document.querySelectorAll('#vr-pills .pill').forEach(p=>p.classList.remove('on'));
+      pill.classList.add('on');renderVT(code,exs[code],res[code]||[]);
+    };
+    pg.appendChild(pill);
+  });
+  renderVT(codes[0],exs[codes[0]],res[codes[0]]||[]);
+}
+function renderVT(code,exam,entries){
+  const c=document.getElementById('vr-table');
+  if(!entries||!entries.length){
+    c.innerHTML=`<div class="al al-i">Belum ada peserta mengerjakan ujian <b>${esc(code)}</b>.</div>`;return;
+  }
+  // Group by JURUSAN first, then KELAS inside each jurusan
+  // Structure: { RPL: { XI: [...], X: [...] }, TKJ: { X: [...] }, ... }
+  const byJ={};
+  entries.forEach(e=>{
+    if(!byJ[e.j])byJ[e.j]={};
+    if(!byJ[e.j][e.k])byJ[e.j][e.k]=[];
+    byJ[e.j][e.k].push(e);
+  });
+  const jurusanOrder=['RPL','TKJ','DKV','BDP','AKL','MPLB','LP'];
+  const kelasOrder=['X','XI'];
+  // Sort jurusan by predefined order, unknown ones at end alphabetically
+  const jurusans=Object.keys(byJ).sort((a,b)=>{
+    const ai=jurusanOrder.indexOf(a),bi=jurusanOrder.indexOf(b);
+    if(ai>=0&&bi>=0)return ai-bi;
+    if(ai>=0)return -1;if(bi>=0)return 1;
+    return a.localeCompare(b);
+  });
+
+  let html=`<div style="margin-bottom:.6rem"><span class="tsm tmut">Exam Code: <b style="color:var(--o400)">${esc(code)}</b> — ${esc(exam.title)}</span></div>`;
+  html+=`<div class="twrap2"><table class="rtbl"><thead><tr><th>Nama</th><th>Skor</th><th>Benar/Total</th><th>Nilai</th></tr></thead><tbody>`;
+
+  jurusans.forEach(j=>{
+    // Jurusan header row (e.g. "KELAS RPL")
+    html+=`<tr class="rjhdr"><td colspan="4">KELAS ${esc(j)}</td></tr>`;
+    // Sort kelas inside this jurusan
+    const kelass=Object.keys(byJ[j]).sort((a,b)=>{
+      const ai=kelasOrder.indexOf(a),bi=kelasOrder.indexOf(b);
+      if(ai>=0&&bi>=0)return bi-ai; // XI before X (descending)
+      return b.localeCompare(a);
+    });
+    kelass.forEach(k=>{
+      // Kelas sub-header row (e.g. "XI RPL")
+      html+=`<tr class="rkhdr"><td colspan="4">${esc(k)} ${esc(j)}</td></tr>`;
+      byJ[j][k].sort((a,b)=>b.score-a.score).forEach(e=>{
+        html+=`<tr>
+          <td style="font-weight:500">${esc(e.name)}</td>
+          <td style="font-family:'Syne',sans-serif;font-weight:700;color:var(--o400)">${e.score}</td>
+          <td>${e.correct}/${e.total}</td>
+          <td>${chipLbl(e.score)}</td>
+        </tr>`;
+      });
+    });
+  });
+
+  html+=`</tbody></table></div>`;
+  c.innerHTML=html;
+}
+
+// ===== URL PARAMS — 2 MODES =====
+// MODE A: ?d=BASE64  → Student link, sembunyikan creator/results menu
+// MODE B: no params  → Full access (creator can use all features)
+function checkUrl(){
+  try{
+    const p=new URLSearchParams(location.search);
+    const d=p.get('d');
+    if(d){
+      // STUDENT MODE — decode exam from URL
+      let data;
+      try{data=JSON.parse(decodeURIComponent(escape(atob(d))));}
+      catch(e){try{data=JSON.parse(atob(d));}catch(e2){toast('❌ Link tidak valid');return;}}
+      if(!data||!data.code){toast('❌ Data ujian tidak valid');return;}
+      S.urlExams[data.code]=data;
+      S.studentMode=true;
+      // Hide creator + results cards, show only exam card
+      document.getElementById('home-cards').innerHTML=`
+        <div class="h-card" onclick="goTo('psc')" style="max-width:260px;margin:auto">
+          <div class="h-card-ic">📝</div>
+          <div class="h-card-tt">Kerjakan Soal</div>
+          <div class="h-card-ds" style="color:var(--a200)">${esc(data.title)}</div>
+        </div>`;
+      // Auto-fill code and jump straight in
+      document.getElementById('s-code').value=data.code;
+      enterCode();
+    }
+    // No ?d= param = normal full-access mode, nothing to hide
+  }catch(e){console.error(e);}
+}
+window.addEventListener('DOMContentLoaded',checkUrl);
+</script>
+</body>
+</html>
